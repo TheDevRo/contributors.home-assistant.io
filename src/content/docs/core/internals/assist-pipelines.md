@@ -87,7 +87,7 @@ The [websocket-voice-assistant](https://github.com/OHF-Voice/websocket-voice-ass
 What goes in `input`:
 
 - Starting at `wake_word`: `sample_rate` (required), `timeout` in seconds of silence before giving up (default 3), and the [audio enhancements](#audio-enhancements).
-- Starting at `stt`: `sample_rate` (required), and optionally `wake_word_phrase`, the wake word that was detected on the device. Home Assistant uses it to avoid several devices answering the same wake word.
+- Starting at `stt`: `sample_rate` (required), and optionally `wake_word_phrase`, the wake word that was detected on the device. Home Assistant uses it to avoid several devices answering the same wake word. Also optionally `wake_word_audio_ms`: how many milliseconds of wake word audio the stream starts with. It requires `wake_word_phrase`. Home Assistant uses that audio to verify the wake word and removes it before speech-to-text.
 - Starting at `intent` or `tts`: `text`.
 
 ## Events
